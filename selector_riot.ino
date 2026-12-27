@@ -40,10 +40,10 @@ int dpsSetting = 10; //how many darts fire in a second. On a 3s battery you prob
  - 3 = Burst
  - 4 = Auto
 */
-int modeState = 0;
-const int pos1State = 1;
-const int pos2State = 3;
-const int pos3State = 4;
+int modeState = 0; // This variable gets changed depending on what position the select switch is in
+const int pos1State = 1; // What mode the blaster is in when the switch is on the left.
+const int pos2State = 3; // What mode the blaster is in when the switch is in the center.
+const int pos3State = 4; // What mode the blaster is in when the switch is on the right.
 
 const int burstCount = 3;
 

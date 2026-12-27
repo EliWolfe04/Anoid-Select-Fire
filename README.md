@@ -75,7 +75,7 @@ This repository contains the following files:
 2. Install the **Debounce** library:
    * Go to `Sketch` -> `Include Library` -> `Manage Libraries...`
    * Search for `debounce` by Aaron Kimball and install it.
-3. Open the `Binary_Anoid_Meowser.ino` sketch.
+3. Open the `selector_riot.ino` sketch.
 4. (Optional) Adjust the timing variables at the top of the sketch to match your specific solenoid's retraction and extension times:
 ```cpp
    const int solenoidOn = 40;   // Time it takes solenoid to extend 

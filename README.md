@@ -4,13 +4,13 @@ Addition of an Arduino Nano to any blaster with a solenoid to enable select fire
 
 This project adapts any blaster with a solenoid by introducing an Arduino Nano to manage the firing cycle, utilizing a custom state-machine, switch debouncing, a 3 position switch, and basic solenoid logic.
 
-*Code borrowed and adapted from Will(BEEF)'s Manatee remix of the Gnk-200, modified by drift_Loki/Eugene and Eli.*
+*Code borrowed and adapted from Will(BEEF)'s Manatee remix of the Gnk-200 and the Phantasm by Gifd, modified by drift_Loki/Eugene and Eli.*
 
 ---
 
 ##  Features
 
-*   **Safety:** Doesn't fire the blaster at all.
+*   **Safety:** Doesn't fire the blaster at all. Produces a "Noid Growl" for tactile feedback. Borrowed from the code for the Phantasm by Gifd.
 *   **Semi Auto:** Fires once on trigger pull.
 *   **Binary Trigger:** Fires once on trigger pull, and once on trigger release.
 *   **Adjustable burst:** Fires an adjustable amount of times on trigger pull.

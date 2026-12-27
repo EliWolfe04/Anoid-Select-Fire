@@ -16,7 +16,7 @@ This project adapts any blaster with a solenoid by introducing an Arduino Nano t
 *   **Adjustable burst:** Fires an adjustable amount of times on trigger pull.
 *   **Full Auto:** Keeps firing on trigger pull until the trigger is released.
 *   **Select Fire:** Switches between 3 different modes depending on the position of the switch.
-*   **Spam Protection:** A built-in queue cap (max 3 darts) prevents "runaway" firing if the trigger is feathered faster than the solenoid can physically cycle.
+*   **Spam Protection:** A built-in queue cap that prevents "runaway" firing if the trigger is feathered faster than the solenoid can physically cycle. This is modified for specifically for each different mode.
 *   **Adjustable DPS:** Easily tune your Darts Per Second (DPS) in the code to match your hopper or magazine feeding rate.
 *   **Cold Start Compensation:** Adds a customizable delay to the very first shot to overcome static friction when the solenoid has been resting.
 *   **Non-Blocking State Machine:** Uses `millis()` instead of `delay()`, ensuring the microcontroller is always reading the trigger state even while the solenoid is moving.
@@ -82,3 +82,20 @@ This repository contains the following files:
    const int solenoidOff = 32;  // Time it takes solenoid to retract
    const int solenoidCold = 15; // Extra time for first shot friction
    int dpsSetting = 9;          // Desired darts per second
+```
+5. (Also Optional) Adjust what mode each position of the selector switch is in or what the burst count is.
+```cpp
+    /**
+     - 0 = Safety
+     - 1 = Semi
+     - 2 = Binary
+     - 3 = Burst
+     - 4 = Auto
+    */
+    int modeState = 0; // This variable gets changed depending on what position the select switch is in.
+    const int pos1State = 1; // What mode the blaster is in when the switch is on the left.
+    const int pos2State = 3; // What mode the blaster is in when the switch is in the center.
+    const int pos3State = 4; // What mode the blaster is in when the switch is on the right.
+    
+    const int burstCount = 3;
+```

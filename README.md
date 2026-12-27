@@ -1,16 +1,21 @@
-# Binary-Anoid-Meowser
+# Anoid-Select-Fire
 
-Addition of an Arduino Nano to the Anoid Meowser to enable binary firing.
+Addition of an Arduino Nano to any blaster with a solenoid to enable select fire.
 
-This project adapts the solenoid-driven Anoid Meowser by introducing an Arduino Nano to manage the firing cycle, utilizing a custom state-machine, switch debouncing, and basic solenoid logic.
+This project adapts any blaster with a solenoid by introducing an Arduino Nano to manage the firing cycle, utilizing a custom state-machine, switch debouncing, a 3 position switch, and basic solenoid logic.
 
-*Code borrowed and adapted from Will(BEEF)'s Manatee remix of the Gnk-200, modified by drift_Loki/Eugene.*
+*Code borrowed and adapted from Will(BEEF)'s Manatee remix of the Gnk-200, modified by drift_Loki/Eugene and Eli.*
 
 ---
 
 ##  Features
 
+*   **Safety:** Doesn't fire the blaster at all.
+*   **Semi Auto:** Fires once on trigger pull.
 *   **Binary Trigger:** Fires once on trigger pull, and once on trigger release.
+*   **Adjustable burst:** Fires an adjustable amount of times on trigger pull.
+*   **Full Auto:** Keeps firing on trigger pull until the trigger is released.
+*   **Select Fire:** Switches between 3 different modes depending on the position of the switch.
 *   **Spam Protection:** A built-in queue cap (max 3 darts) prevents "runaway" firing if the trigger is feathered faster than the solenoid can physically cycle.
 *   **Adjustable DPS:** Easily tune your Darts Per Second (DPS) in the code to match your hopper or magazine feeding rate.
 *   **Cold Start Compensation:** Adds a customizable delay to the very first shot to overcome static friction when the solenoid has been resting.
@@ -22,24 +27,28 @@ This project adapts the solenoid-driven Anoid Meowser by introducing an Arduino 
 
 To complete this modification, you will need:
 *   **1x** Arduino Nano
+*   **1x** 8-30V to 5V buc converter
 *   **1x** Infineon IRLB3034PBF-ND MOSFET or equivalent
 *   **1x** Microswitch (for the trigger)
 *   **1x** Solenoid (Standard or Neutron high-rate-of-fire)
+*   **1x** 6 Pin 3 Position DPDT Panel Slide Switch
 *   Standard blaster wiring components (wire, resistors, flyback diode for the solenoid, XT60 connector, etc.)
 
 ---
 
 ##  Assembly & Component Placement
 
-**Nano & MOSFET Placement**  
-Below is the back view showing exactly where the MOSFET and Arduino Nano are placed inside the Noidcore print.
+**Below is an example of my Riot! by Chance, but assuming you can fit all of the components in a blaster of your choosing, you can place the components wherever convenient**
 
-<img width="2880" height="2160" alt="Back Arduino placment" src="https://github.com/user-attachments/assets/1c1036ec-f65d-4ed5-afa3-fa17bdbc04c6" />
+**Nano & Buc Converter Placement**  
+Below is the grip view showing where the buc converter and Arduino Nano are placed inside.
 
-**Complete Side View & Wire Routing**  
-Here are all the components fully installed and soldered. Take note of the small modification made to the Noidcore print to provide clearance for the red solenoid wires.
+<img width="2880" height="2160" alt="Back Arduino placment" src="https://media.printables.com/media/prints/80eed7f7-eb12-432a-9146-77cac211ee91/images/15109522_b88e0980-3975-408d-8300-6678e52d56f5_22f35d7f-fab5-44d5-ace1-753d019d1df2/thumbs/inside/1280x960/jpg/pxl_20261227_170124262.webp" />
 
-<img width="2880" height="2160" alt="side complete" src="https://github.com/user-attachments/assets/62085292-7863-49b3-9376-0fa7a8ae439f" />
+**MOSFET and Diode placement**  
+Here is a picture of where I placed my MOSFET and diode. I placed them underneath the flywheel cage as there was plenty of room. I apologize for the bad picture, but they are in there.
+
+<img width="2880" height="2160" alt="side complete" src="https://media.printables.com/media/prints/c7d4b926-5101-43c8-b183-38fe65c995bb/images/15109521_1613948a-6726-4107-8f73-622b80dd4bcc_2085354b-acc1-4499-8471-737c88c7792a/thumbs/inside/1280x960/jpg/pxl_20261227_170138721.webp" />
 
 ---
 
@@ -47,7 +56,7 @@ Here are all the components fully installed and soldered. Take note of the small
 
 Please refer to the wiring diagram below before soldering. Ensure your flyback diode is oriented correctly across the solenoid terminals to protect the MOSFET from voltage spikes.
 
-<img width="1920" height="1080" alt="wiringDiagramV2" src="https://github.com/user-attachments/assets/292733ea-ba92-4a01-a512-62730001b7c6" />
+<img width="1920" height="1080" alt="wiringDiagramV2" src="https://github.com/EliWolfe04/Anoid-Select-Fire/blob/main/wiringDiagramV2.png" />
 
 ---
 

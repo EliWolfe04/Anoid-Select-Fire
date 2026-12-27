@@ -63,9 +63,8 @@ Please refer to the wiring diagram below before soldering. Ensure your flyback d
 ##  Repository Files
 
 This repository contains the following files:
-*   **`Binary_Meowser.ino`**: The Arduino sketch containing the new code for binary firing logic.
-*   **`full_auto_meowser.ino`**: The alternative Arduino sketch containing the full auto code.
-*   **`meowser diagram.png`**: The added wiring diagram for connecting the components.
+*   **`selector_riot.ino`**: The Arduino sketch containing the new code for select switch and solenoid logic. Originally meant for the Riot! by Chance, but can be adapted to most blasters.
+*   **`wiringDiagramV2.png`**: The added wiring diagram for connecting the components.
 *   **`README.md`**: This documentation file outlining the project.
 
 ---
